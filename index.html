@@ -1,0 +1,996 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#082b59">
+<title>Belajar dan Kuis Anti Narkoba</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#075eaa,#123d80);
+ min-height:100vh;padding:18px;color:#222
+}
+.container{max-width:950px;margin:auto}
+header{text-align:center;color:white;padding:25px 10px}
+header h1{font-size:30px;margin-bottom:10px}
+header p{line-height:1.6}
+.card{
+ background:white;padding:28px;border-radius:18px;
+ margin:18px 0;box-shadow:0 8px 25px #0002
+}
+h2{color:#075eaa;margin-bottom:15px}
+h3{margin-bottom:10px}
+p{line-height:1.7;margin-bottom:10px}
+button{
+ border:0;border-radius:10px;padding:13px 20px;
+ cursor:pointer;font-weight:bold;font-size:15px
+}
+.primary{background:#087c49;color:white}
+.secondary{background:#e8f3ff;color:#075eaa}
+button:disabled{opacity:.5;cursor:not-allowed}
+nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+nav button{background:white;color:#075eaa}
+nav button.active{background:#ffd43b;color:#222}
+.page{display:none}
+.page.active{display:block}
+.material{
+ background:#f0f6ff;padding:18px;border-radius:12px;
+ margin:14px 0;border-left:5px solid #075eaa
+}
+.material p{margin-bottom:8px}
+.source a{color:#075eaa;font-weight:bold}
+.note{
+ background:#fff7dc;padding:15px;border-radius:10px;
+ margin-top:15px;line-height:1.6
+}
+.stats{
+ display:flex;justify-content:center;gap:12px;
+ flex-wrap:wrap;margin:18px 0
+}
+.stats div{
+ background:#e8f3ff;padding:12px;border-radius:10px;
+ font-weight:bold
+}
+.progress{
+ background:#ddd;height:12px;border-radius:20px;
+ overflow:hidden;margin:15px 0
+}
+#progressBar{height:100%;background:#0b914e;width:0%}
+.answer{
+ width:100%;text-align:left;background:white;
+ border:2px solid #ddd;margin:7px 0;line-height:1.5
+}
+.answer:hover:not(:disabled){background:#e8f3ff}
+.correct{background:#d9f8e5!important;border-color:#159447!important}
+.wrong{background:#ffe0e0!important;border-color:#d32f2f!important}
+.feedback{margin:15px 0;font-weight:bold}
+.explanation{
+ display:none;background:#e8f3ff;padding:17px;
+ border-left:5px solid #075eaa;border-radius:10px;
+ line-height:1.7;margin:15px 0
+}
+.explanation.show{display:block}
+.result{text-align:center;display:none}
+.score{font-size:55px;color:#075eaa;font-weight:bold;margin:20px}
+footer{text-align:center;color:white;padding:25px;line-height:1.7}
+@media(max-width:600px){
+ body{padding:10px}
+ .card{padding:19px}
+ header h1{font-size:24px}
+}
+
+/* ===== PENYEGARAN DESAIN: ANIMASI & HALAMAN DEPAN ===== */
+:root{
+  --blue:#075eaa; --deep:#082b59; --gold:#ffd43b; --green:#087c49;
+}
+body{
+  position:relative; isolation:isolate; overflow-x:hidden;
+  background:
+    radial-gradient(circle at 12% 18%,rgba(56,189,248,.28),transparent 28%),
+    radial-gradient(circle at 88% 72%,rgba(255,212,59,.18),transparent 26%),
+    linear-gradient(135deg,#061a38 0%,#075eaa 48%,#102e63 100%);
+  background-attachment:fixed;
+}
+body::before,body::after{
+  content:""; position:fixed; z-index:-1; width:330px;height:330px;
+  border-radius:50%; filter:blur(3px); opacity:.22; pointer-events:none;
+  animation:floatGlow 11s ease-in-out infinite alternate;
+}
+body::before{background:#32c5ff;top:8%;left:-150px}
+body::after{background:#ffd43b;right:-160px;bottom:5%;animation-delay:-5s}
+@keyframes floatGlow{
+  from{transform:translate3d(0,-18px,0) scale(.9)}
+  to{transform:translate3d(45px,35px,0) scale(1.12)}
+}
+header{
+  position:relative; overflow:hidden; padding:38px 18px 32px;
+  margin:10px 0 20px; border:1px solid #ffffff35; border-radius:24px;
+  background:linear-gradient(120deg,#061a38dd,#075eaaad);
+  box-shadow:0 18px 45px #00132f55;
+  animation:fadeDown .8s ease both;
+}
+header::before{
+  content:"";position:absolute;width:220px;height:220px;right:-55px;top:-100px;
+  border:2px solid #ffffff25;border-radius:50%;
+  box-shadow:0 0 0 24px #ffffff0b,0 0 0 48px #ffffff08;
+}
+header h1{position:relative;font-size:clamp(25px,4vw,38px);letter-spacing:.5px;text-shadow:0 4px 18px #00132f80}
+header p{position:relative}
+.front-hero{
+  position:relative;overflow:hidden;display:grid;grid-template-columns:1.4fr .8fr;
+  gap:24px;align-items:center;padding:28px;margin:0 0 22px;border-radius:22px;
+  color:#fff;border:1px solid #ffffff45;
+  background:linear-gradient(115deg,#071b3deF,#0a5b9de0);
+  box-shadow:0 18px 40px #00132f55;animation:fadeUp .9s .12s both;
+}
+.front-hero::after{
+  content:"";position:absolute;width:240px;height:240px;right:10%;top:-150px;
+  border-radius:50%;border:1px solid #ffffff30;box-shadow:0 0 0 25px #ffffff0b,0 0 0 50px #ffffff08;
+}
+.hero-kicker{
+  display:inline-block;padding:7px 12px;border-radius:30px;
+  background:#ffd43b;color:#14233b;font-size:12px;font-weight:800;letter-spacing:1px;
+  margin-bottom:13px;
+}
+.front-hero h2{color:white;font-size:clamp(25px,4vw,36px);line-height:1.15;margin-bottom:12px}
+.front-hero p{color:#e6f2ff;max-width:590px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.hero-actions button{transition:transform .2s,box-shadow .2s}
+.hero-actions button:hover{transform:translateY(-3px);box-shadow:0 9px 20px #0004}
+.hero-start{background:#ffd43b;color:#17243a}
+.hero-learn{background:#ffffff1c;color:#fff;border:1px solid #ffffff70}
+.hero-art{
+  min-height:175px;display:grid;place-items:center;position:relative;
+  font-size:clamp(75px,11vw,112px);text-shadow:0 12px 25px #00132f80;
+  animation:heroBob 3.8s ease-in-out infinite;
+}
+.hero-art span{position:absolute;font-size:25px;animation:sparkle 2.4s ease-in-out infinite}
+.hero-art span:nth-child(2){top:10px;right:18%}
+.hero-art span:nth-child(3){bottom:14px;left:14%;animation-delay:.7s}
+.hero-art span:nth-child(4){top:28%;left:8%;animation-delay:1.2s}
+@keyframes heroBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+@keyframes sparkle{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+nav{position:sticky;top:8px;z-index:20;padding:10px;margin-bottom:16px;border-radius:16px;
+  background:#061a38d9;backdrop-filter:blur(12px);box-shadow:0 8px 25px #00132f35}
+nav button{transition:transform .2s,background .2s}
+nav button:hover{transform:translateY(-2px)}
+.card{animation:fadeUp .45s ease both}
+.material{transition:transform .22s,box-shadow .22s}
+.material:hover{transform:translateY(-3px);box-shadow:0 9px 22px #075eaa12}
+button{transition:filter .2s,transform .2s}
+button:hover:not(:disabled){filter:brightness(1.04)}
+.answer{transition:transform .18s,border-color .18s,background .18s}
+.answer:hover:not(:disabled){transform:translateX(4px)}
+#progressBar{transition:width .45s ease;border-radius:20px}
+.stats div{box-shadow:0 4px 12px #075eaa12}
+.result{animation:popIn .55s ease both}
+@keyframes popIn{0%{opacity:0;transform:scale(.94)}100%{opacity:1;transform:scale(1)}}
+.start-guide{
+  margin:18px 0;padding:18px;border-radius:14px;background:#fff9e8;
+  border:1px solid #ffe39a;line-height:1.7
+}
+.start-guide strong{color:#075eaa}
+@media(max-width:650px){
+  .front-hero{grid-template-columns:1fr;padding:22px}
+  .hero-art{min-height:105px;grid-row:1}
+  nav{position:static}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+    scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
+
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+<h1>🚫 KUIS EDUKASI ANTI NARKOBA</h1>
+<p>Belajar, memahami, dan mengenali bahaya penyalahgunaan narkoba.</p>
+<p><b>Lindungi diri, teman, dan masa depan!</b></p>
+</header>
+
+<div class="front-hero">
+  <div>
+    <span class="hero-kicker">GAME EDUKASI INTERAKTIF</span>
+    <h2>Kenali Risikonya.<br>Lindungi Masa Depanmu.</h2>
+    <p>Pelajari informasi penting tentang pencegahan penyalahgunaan narkoba, lalu uji pemahamanmu melalui kuis interaktif dengan skor dan penjelasan setiap jawaban.</p>
+    <div class="hero-actions">
+      <button class="hero-start" onclick="showPage('materi',document.querySelectorAll('nav button')[1])">Mulai Belajar 📚</button>
+      <button class="hero-learn" onclick="startQuiz()">Langsung Mulai Kuis ➜</button>
+    </div>
+  </div>
+  <div class="hero-art" aria-hidden="true">🛡️<span>✨</span><span>📘</span><span>⭐</span></div>
+</div>
+
+<nav>
+<button class="active" onclick="showPage('home',this)">🏠 Beranda</button>
+<button onclick="showPage('materi',this)">📚 Materi Belajar</button>
+<button onclick="showPage('quiz',this)">📝 Mulai Kuis</button>
+<button onclick="showPage('sumber',this)">🔎 Sumber</button>
+</nav>
+
+<!-- BERANDA -->
+
+<section id="home" class="page active">
+<div class="card">
+<h2>Selamat Datang! 👋</h2>
+<p>
+Selamat datang di Game Edukasi Anti Narkoba.
+Game ini dibuat untuk membantu pelajar memahami
+bahaya penyalahgunaan narkoba melalui materi
+pembelajaran dan permainan kuis.
+</p>
+
+<div class="material">
+<h3>🎯 Tujuan Pembelajaran</h3>
+<p>1. Mengetahui pengertian narkoba.</p>
+<p>2. Memahami dampak penyalahgunaan narkoba.</p>
+<p>3. Mengetahui cara mencegah penyalahgunaan narkoba.</p>
+<p>4. Belajar mengambil keputusan yang sehat.</p>
+</div>
+
+
+<div class="start-guide">
+  <h3>🚀 Panduan Memulai Kuis</h3>
+  <p><strong>1. Pelajari materi:</strong> buka menu Materi Belajar dan baca 10 topik yang tersedia.</p>
+  <p><strong>2. Mulai kuis:</strong> tekan tombol “Saya Siap Mengerjakan Kuis” atau pilih menu Mulai Kuis.</p>
+  <p><strong>3. Pilih jawaban:</strong> tekan satu pilihan A, B, C, atau D pada setiap soal.</p>
+  <p><strong>4. Baca pembahasan:</strong> setelah menjawab, perhatikan penjelasan untuk memahami jawaban.</p>
+  <p><strong>5. Lihat hasil:</strong> tekan tombol Berikutnya sampai hasil akhir dan skor kamu muncul.</p>
+  <p><strong>Aturan permainan:</strong> ada 10 soal, setiap jawaban benar bernilai 10 poin, dan kamu memiliki 3 nyawa.</p>
+</div>
+
+<h3>Bagaimana cara bermain?</h3>
+<p>1. Baca materi pembelajaran terlebih dahulu.</p>
+<p>2. Pahami setiap penjelasan.</p>
+<p>3. Kerjakan 10 soal kuis.</p>
+<p>4. Dapatkan skor terbaik!</p>
+
+<button class="primary" onclick="showPage('materi')">
+Mulai Belajar 📚
+</button>
+</div>
+</section>
+
+<!-- MATERI PEMBELAJARAN -->
+
+<section id="materi" class="page">
+<div class="card">
+<h2>📚 Materi Pembelajaran</h2>
+<p>
+Pelajari materi berikut sebelum mengerjakan kuis.
+Setiap materi dilengkapi penjelasan dan asal informasi.
+</p>
+
+<div class="material">
+<h3>1. Pengertian Narkoba dan NAPZA</h3>
+<p>
+Narkoba adalah istilah yang umum digunakan untuk
+narkotika, psikotropika, dan bahan adiktif lainnya.
+NAPZA merupakan singkatan dari Narkotika,
+Psikotropika, dan Zat Adiktif.
+</p>
+<p>
+Zat-zat tersebut dapat memengaruhi kerja otak,
+kesadaran, perasaan, dan perilaku manusia.
+Sebagian memiliki manfaat medis, tetapi harus
+digunakan sesuai aturan dan pengawasan tenaga kesehatan.
+</p>
+<b>Inti pembelajaran:</b>
+<p>Jangan menggunakan zat atau obat secara sembarangan.</p>
+<p><b>Sumber:</b> BNN, Buku Praktis untuk Remaja.</p>
+</div>
+
+<div class="material">
+<h3>2. Jenis dan Penggolongan Narkotika</h3>
+<p>
+Dalam peraturan Indonesia, narkotika dibagi menjadi
+Golongan I, II, dan III berdasarkan ketentuan hukum
+serta potensi ketergantungannya.
+</p>
+<p>
+Penggolongan ini berkaitan dengan manfaat medis,
+penggunaan dalam terapi, dan tingkat risiko
+ketergantungan. Tidak semua narkotika memiliki
+kegunaan dan aturan yang sama.
+</p>
+<b>Inti pembelajaran:</b>
+<p>Narkotika memiliki pengaturan hukum yang berbeda
+sesuai golongannya.</p>
+<p><b>Sumber:</b> UU Nomor 35 Tahun 2009 dan
+Permenkes Nomor 7 Tahun 2025.</p>
+</div>
+
+<div class="material">
+<h3>3. Dampak terhadap Kesehatan</h3>
+<p>
+Penyalahgunaan narkoba dapat menyebabkan gangguan
+kesehatan fisik dan mental. Dampaknya dapat meliputi
+gangguan fungsi otak, konsentrasi, ingatan, emosi,
+dan kesehatan organ tubuh.
+</p>
+<p>
+Risiko yang muncul berbeda-beda tergantung jenis zat,
+jumlah, kondisi tubuh, dan pola penggunaannya.
+</p>
+<b>Inti pembelajaran:</b>
+<p>Penyalahgunaan narkoba dapat membahayakan kesehatan
+dan kehidupan seseorang.</p>
+<p><b>Sumber:</b> Kementerian Kesehatan dan BNN.</p>
+</div>
+
+<div class="material">
+<h3>4. Pengaruh terhadap Pelajar</h3>
+<p>
+Penyalahgunaan narkoba dapat mengganggu konsentrasi,
+daya ingat, kemampuan belajar, dan pengendalian diri.
+Akibatnya, kegiatan sekolah dan hubungan sosial
+dapat ikut terganggu.
+</p>
+<p>
+Pelajar perlu menjaga lingkungan pergaulan dan
+memilih kegiatan yang bermanfaat.
+</p>
+<b>Inti pembelajaran:</b>
+<p>Belajar dan menjaga kesehatan merupakan investasi
+untuk masa depan.</p>
+<p><b>Sumber:</b> BNN, Pencegahan Penyalahgunaan
+Narkoba bagi Remaja.</p>
+</div>
+
+<div class="material">
+<h3>5. Faktor Risiko Penyalahgunaan</h3>
+<p>
+Beberapa faktor yang dapat meningkatkan risiko
+penyalahgunaan narkoba adalah rasa ingin tahu,
+tekanan teman sebaya, kurangnya pengetahuan,
+masalah keluarga, dan lingkungan yang tidak sehat.
+</p>
+<p>
+Setiap orang mempunyai kondisi yang berbeda.
+Faktor tersebut bukan berarti seseorang pasti
+akan menyalahgunakan narkoba.
+</p>
+<b>Inti pembelajaran:</b>
+<p>Berani mengambil keputusan yang baik dan tidak
+mudah mengikuti tekanan teman.</p>
+<p><b>Sumber:</b> BNN, Pencegahan Penyalahgunaan
+Narkoba bagi Remaja.</p>
+</div>
+
+<div class="material">
+<h3>6. Cara Mencegah Penyalahgunaan Narkoba</h3>
+<p>
+Pencegahan dapat dilakukan dengan meningkatkan
+pengetahuan, memilih pergaulan sehat, berkomunikasi
+dengan keluarga, serta mengikuti kegiatan positif.
+</p>
+<p>
+Contoh kegiatan positif adalah olahraga, belajar,
+mengembangkan bakat, dan mengikuti organisasi sekolah.
+</p>
+<b>Inti pembelajaran:</b>
+<p>Isi waktu dengan kegiatan yang sehat dan bermanfaat.</p>
+<p><b>Sumber:</b> BNN, Deputi Bidang Pencegahan.</p>
+</div>
+
+<div class="material">
+<h3>7. Cara Menolak Ajakan Narkoba</h3>
+<p>
+Jika mendapatkan ajakan menggunakan narkoba,
+kita harus berani menolak dengan tegas.
+Jangan takut berbeda pendapat dengan teman.
+</p>
+<p>
+Jika merasa terancam atau mengalami tekanan,
+segera menjauh dari situasi tersebut dan
+meminta bantuan orang dewasa yang dipercaya.
+</p>
+<b>Inti pembelajaran:</b>
+<p>Berani berkata tidak merupakan bentuk perlindungan diri.</p>
+<p><b>Sumber:</b> BNN, Modul Agar Remaja Dapat
+Berkata Tidak pada Narkoba.</p>
+</div>
+
+<div class="material">
+<h3>8. Ketergantungan</h3>
+<p>
+Ketergantungan merupakan kondisi ketika seseorang
+mengalami dorongan kuat untuk terus menggunakan
+zat tertentu. Kondisi ini dapat memengaruhi kesehatan,
+perilaku, dan kehidupan sehari-hari.
+</p>
+<p>
+Orang yang mengalami ketergantungan membutuhkan
+bantuan tenaga profesional dan tidak seharusnya
+dihina atau dikucilkan.
+</p>
+<b>Inti pembelajaran:</b>
+<p>Ketergantungan adalah masalah kesehatan yang
+membutuhkan pertolongan.</p>
+<p><b>Sumber:</b> Kementerian Kesehatan.</p>
+</div>
+
+<div class="material">
+<h3>9. Membantu Teman yang Membutuhkan Pertolongan</h3>
+<p>
+Jika mengetahui teman mengalami masalah
+penyalahgunaan narkoba, jangan mengejek atau
+menyebarkan masalahnya.
+</p>
+<p>
+Berikan dukungan dan bantu teman tersebut
+berbicara dengan orang tua, guru BK, atau
+tenaga kesehatan.
+</p>
+<b>Inti pembelajaran:</b>
+<p>Memberikan dukungan dan mencari bantuan
+merupakan tindakan yang tepat.</p>
+<p><b>Sumber:</b> BNN, Mengenal Penyalahgunaan
+Narkoba untuk Remaja.</p>
+</div>
+
+<div class="material">
+<h3>10. Membangun Kehidupan Positif</h3>
+<p>
+Kegiatan seperti olahraga, belajar, organisasi,
+kesenian, dan kegiatan sosial dapat membantu
+pelajar mengembangkan kemampuan dan kebiasaan sehat.
+</p>
+<p>
+Lingkungan yang mendukung dapat membantu remaja
+menghindari perilaku berisiko.
+</p>
+<b>Inti pembelajaran:</b>
+<p>Gunakan waktu untuk mengembangkan diri dan
+meraih cita-cita.</p>
+<p><b>Sumber:</b> BNN, Pencegahan Penyalahgunaan
+Narkoba Sejak Usia Dini.</p>
+</div>
+
+<div class="note">
+<b>💡 Tips sebelum mengerjakan kuis:</b>
+Baca kembali materi di atas, pahami inti pembelajaran,
+dan ingat bahwa setiap jawaban kuis memiliki penjelasan
+yang bisa dipelajari.
+</div>
+
+<button class="primary" onclick="startQuiz()">
+Saya Siap Mengerjakan Kuis ➜
+</button>
+
+</div>
+</section>
+
+<!-- HALAMAN KUIS -->
+
+<section id="quiz" class="page">
+<div class="card" id="quizCard">
+
+<h2>📝 Kuis Anti Narkoba</h2>
+
+<div class="stats">
+<div>Soal: <span id="number">1</span>/10</div>
+<div>Skor: <span id="score">0</span></div>
+<div>❤️ Nyawa: <span id="lives">3</span></div>
+</div>
+
+<div class="progress">
+<div id="progressBar"></div>
+</div>
+
+<h3 id="question"></h3>
+
+<div id="answers"></div>
+
+<div id="feedback" class="feedback"></div>
+
+<div id="explanation" class="explanation"></div>
+
+<button class="primary" id="nextButton" disabled>
+Berikutnya ➜
+</button>
+
+</div>
+
+<div class="card result" id="resultCard">
+<div style="font-size:65px">🏆</div>
+<h2>Kuis Selesai!</h2>
+<p>Nilai akhir kamu:</p>
+<div class="score"><span id="finalScore">0</span>/100</div>
+<p id="resultMessage"></p>
+<br>
+<button class="primary" onclick="startQuiz()">
+🔄 Coba Lagi
+</button>
+<button class="secondary" onclick="showPage('materi')">
+📚 Pelajari Materi Lagi
+</button>
+</div>
+</section>
+
+<!-- SUMBER -->
+
+<section id="sumber" class="page">
+<div class="card">
+<h2>🔎 Daftar Sumber Informasi</h2>
+<p>
+Materi pembelajaran ini dirangkum dari beberapa
+sumber resmi. Sumber digunakan sebagai dasar
+informasi untuk materi dan pertanyaan kuis.
+</p>
+
+<div class="material source">
+<h3>1. Badan Narkotika Nasional (BNN)</h3>
+<p>
+Buku Pencegahan Penyalahgunaan Narkoba bagi Remaja.
+Berisi edukasi mengenai risiko penyalahgunaan,
+faktor remaja, dan pencegahan.
+</p>
+<a href="https://perpustakaan.bnn.go.id/sites/default/files/Buku_Digital_2020-08/Buku_Praktis_untuk_Remaja_Pencegahan_Penyalahgunaan_Narkoba_Bagi_Remaja.pdf"
+target="_blank" rel="noopener">Baca buku BNN →</a>
+</div>
+
+<div class="material source">
+<h3>2. Badan Narkotika Nasional (BNN)</h3>
+<p>
+Deputi Bidang Pencegahan. Informasi mengenai
+pencegahan penyalahgunaan narkoba.
+</p>
+<a href="https://bnn.go.id/satuan-kerja/cegah/"
+target="_blank" rel="noopener">Baca informasi BNN →</a>
+</div>
+
+<div class="material source">
+<h3>3. Kementerian Kesehatan</h3>
+<p>
+Peraturan Menteri Kesehatan Nomor 7 Tahun 2025
+tentang Perubahan Penggolongan Narkotika.
+</p>
+<a href="https://jdih.kemkes.go.id/pdfjs/web/viewer.html?file=https%3A%2F%2Fjdih.kemkes.go.id%2Fstorage%2Fdocuments%2Fpdfs%2F2025permenkes007.pdf"
+target="_blank" rel="noopener">Baca peraturan Kemenkes →</a>
+</div>
+
+<div class="material source">
+<h3>4. Kementerian Kesehatan</h3>
+<p>
+Informasi kesehatan mengenai dampak penyalahgunaan
+narkoba terhadap kesehatan mental.
+</p>
+<a href="https://kms.kemkes.go.id/Pengetahuan/Detail/66b2f26b108c3c91f387d928"
+target="_blank" rel="noopener">Baca informasi Kemenkes →</a>
+</div>
+
+<div class="material source">
+<h3>5. BNN - Mengenal Penyalahgunaan Narkoba</h3>
+<p>
+Buku edukasi untuk remaja yang membahas
+pencegahan dan peran teman sebaya.
+</p>
+<a href="https://perpustakaan.bnn.go.id/sites/default/files/Buku_Digital_2020-10/BK0084_Mengenal_Penyalahgunaan_Narkoba_Untuk_Remaja_Anak_Muda.pdf"
+target="_blank" rel="noopener">Baca buku BNN →</a>
+</div>
+
+<div class="note">
+<b>Catatan:</b> Materi di dalam game merupakan
+ringkasan edukasi, bukan pengganti nasihat
+tenaga kesehatan atau peraturan resmi.
+</div>
+</div>
+</section>
+
+<footer>
+<h3>🚫 Katakan Tidak pada Penyalahgunaan Narkoba!</h3>
+<p>Belajar hari ini, lindungi masa depan nanti.</p>
+<p>Game Edukasi Pembelajaran</p>
+</footer>
+
+</div>
+
+<script>
+
+// ===================================
+// NAVIGASI HALAMAN
+// ===================================
+
+function showPage(id,button){
+
+ document.querySelectorAll(".page").forEach(page=>{
+  page.classList.remove("active");
+ });
+
+ document.getElementById(id).classList.add("active");
+
+ document.querySelectorAll("nav button").forEach(btn=>{
+  btn.classList.remove("active");
+ });
+
+ if(button) button.classList.add("active");
+
+ window.scrollTo(0,0);
+}
+
+
+// ===================================
+// BANK PERTANYAAN
+// ===================================
+
+const questionBank=[
+
+{
+q:"Apa yang dimaksud dengan narkoba?",
+a:[
+"Zat yang dapat memengaruhi kondisi fisik dan mental seseorang",
+"Makanan yang meningkatkan energi",
+"Vitamin untuk menjaga kesehatan",
+"Minuman biasa tanpa efek"
+],
+c:0,
+e:"Narkoba adalah istilah umum untuk narkotika, psikotropika, dan bahan adiktif lainnya. Zat-zat tersebut dapat memengaruhi kerja otak, kesadaran, perasaan, dan perilaku seseorang. Sebagian memiliki manfaat medis, tetapi harus digunakan sesuai aturan dan pengawasan tenaga kesehatan.",
+s:"Materi 1: Pengertian Narkoba dan NAPZA."
+},
+
+{
+q:"Mengapa penyalahgunaan narkoba berbahaya?",
+a:[
+"Karena membuat tubuh selalu sehat",
+"Karena dapat mengganggu fungsi otak dan organ tubuh",
+"Karena meningkatkan kecerdasan",
+"Karena membuat seseorang tidak pernah sakit"
+],
+c:1,
+e:"Penyalahgunaan narkoba dapat mengganggu kerja otak dan organ tubuh. Dampaknya dapat berupa gangguan konsentrasi, perubahan perilaku, masalah kesehatan mental, dan gangguan kesehatan lainnya.",
+s:"Materi 3: Dampak terhadap Kesehatan."
+},
+
+{
+q:"Apa yang harus dilakukan jika teman mengajak menggunakan narkoba?",
+a:[
+"Menerima ajakannya",
+"Mencoba sedikit saja",
+"Menolak dengan tegas dan menjauh",
+"Menyimpannya untuk nanti"
+],
+c:2,
+e:"Kita harus berani mengatakan tidak terhadap ajakan menggunakan narkoba. Jika mengalami tekanan atau ancaman, segera cari bantuan orang tua, guru, atau orang dewasa yang dipercaya.",
+s:"Materi 7: Cara Menolak Ajakan Narkoba."
+},
+
+{
+q:"Apa dampak penyalahgunaan narkoba terhadap pelajar?",
+a:[
+"Prestasi selalu meningkat",
+"Konsentrasi dan prestasi belajar dapat terganggu",
+"Membuat semua tugas menjadi mudah",
+"Tidak memiliki pengaruh"
+],
+c:1,
+e:"Penyalahgunaan narkoba dapat mengganggu konsentrasi, daya ingat, kedisiplinan, dan kemampuan belajar. Akibatnya, pelajar dapat mengalami kesulitan mengikuti pelajaran dan menyelesaikan tugas sekolah.",
+s:"Materi 4: Pengaruh terhadap Pelajar."
+},
+
+{
+q:"Siapa yang dapat membantu seseorang yang mengalami masalah penyalahgunaan narkoba?",
+a:[
+"Penjual narkoba",
+"Orang yang tidak dikenal",
+"Orang tua, guru, tenaga kesehatan, dan pihak berwenang",
+"Tidak perlu meminta bantuan"
+],
+c:2,
+e:"Orang yang mengalami masalah penyalahgunaan narkoba membutuhkan dukungan. Orang tua dan guru dapat membantu mencari pertolongan. Tenaga kesehatan dan lembaga terkait dapat memberikan pemeriksaan, konseling, serta layanan rehabilitasi.",
+s:"Materi 9: Membantu Teman yang Membutuhkan Pertolongan."
+},
+
+{
+q:"Bagaimana cara mencegah penyalahgunaan narkoba?",
+a:[
+"Mencoba zat yang ditawarkan teman",
+"Mengikuti semua ajakan orang lain",
+"Mencari informasi yang benar dan memilih pergaulan sehat",
+"Mengabaikan nasihat keluarga"
+],
+c:2,
+e:"Pencegahan dapat dilakukan dengan mempelajari bahaya narkoba, memilih lingkungan pergaulan yang sehat, membangun komunikasi dengan keluarga, dan mengikuti kegiatan positif.",
+s:"Materi 6: Cara Mencegah Penyalahgunaan Narkoba."
+},
+
+{
+q:"Apa yang harus dilakukan jika menemukan obat yang tidak diketahui jenisnya?",
+a:[
+"Langsung meminumnya",
+"Mencobanya bersama teman",
+"Tidak menggunakannya dan meminta bantuan orang dewasa atau tenaga kesehatan",
+"Membagikannya kepada orang lain"
+],
+c:2,
+e:"Obat yang tidak diketahui jenis, kandungan, atau keamanannya tidak boleh digunakan sembarangan. Mintalah bantuan orang dewasa atau tenaga kesehatan untuk memeriksanya.",
+s:"Materi 1 dan 6: Penggunaan Obat yang Aman dan Pencegahan."
+},
+
+{
+q:"Apa yang dimaksud dengan ketergantungan?",
+a:[
+"Kondisi ketika seseorang mengalami dorongan kuat untuk terus menggunakan zat tertentu",
+"Kebiasaan rajin belajar",
+"Kebiasaan melakukan olahraga",
+"Kegiatan membantu orang lain"
+],
+c:0,
+e:"Ketergantungan merupakan kondisi ketika seseorang mengalami dorongan kuat untuk terus menggunakan suatu zat. Kondisi ini dapat memengaruhi kesehatan, perilaku, hubungan sosial, dan aktivitas sehari-hari. Bantuan tenaga profesional diperlukan untuk penanganannya.",
+s:"Materi 8: Ketergantungan."
+},
+
+{
+q:"Apa tindakan tepat jika mengetahui teman mengalami masalah penyalahgunaan narkoba?",
+a:[
+"Mengejek dan menjauhinya",
+"Menyebarkan masalahnya di media sosial",
+"Memberikan dukungan dan mengarahkannya mencari bantuan profesional",
+"Mengajaknya mencoba zat lain"
+],
+c:2,
+e:"Jangan menghina atau mempermalukan teman yang sedang mengalami masalah. Berikan dukungan, ajak berbicara dengan baik, dan bantu hubungkan dengan orang tua, guru BK, tenaga kesehatan, atau layanan rehabilitasi.",
+s:"Materi 9: Membantu Teman yang Membutuhkan Pertolongan."
+},
+
+{
+q:"Kegiatan apa yang membantu pelajar menjalani kehidupan sehat dan positif?",
+a:[
+"Mengikuti kegiatan olahraga, belajar, dan organisasi",
+"Mengikuti pergaulan berisiko",
+"Mencoba obat tanpa mengetahui kandungannya",
+"Mengabaikan pendidikan dan kesehatan"
+],
+c:0,
+e:"Olahraga, belajar, mengikuti organisasi, mengembangkan bakat, dan melakukan kegiatan sosial dapat membantu membangun kebiasaan positif serta meningkatkan keterampilan dan rasa percaya diri.",
+s:"Materi 10: Membangun Kehidupan Positif."
+}
+
+];
+
+
+// ===================================
+// VARIABEL GAME
+// ===================================
+
+let questions=[];
+let current=0;
+let score=0;
+let lives=3;
+let answered=false;
+
+
+// ===================================
+// FUNGSI ACAK
+// ===================================
+
+function shuffle(array){
+
+ let result=[...array];
+
+ for(let i=result.length-1;i>0;i--){
+
+  let j=Math.floor(Math.random()*(i+1));
+
+  [result[i],result[j]]=[result[j],result[i]];
+
+ }
+
+ return result;
+}
+
+
+// ===================================
+// MEMULAI KUIS
+// ===================================
+
+function startQuiz(){
+
+ questions=shuffle(questionBank).map(item=>{
+
+  let answers=item.a.map((text,index)=>({
+   text:text,
+   correct:index===item.c
+  }));
+
+  return {
+   q:item.q,
+   a:shuffle(answers),
+   e:item.e,
+   s:item.s
+  };
+
+ });
+
+ current=0;
+ score=0;
+ lives=3;
+
+ document.getElementById("score").textContent=0;
+ document.getElementById("lives").textContent=3;
+
+ document.getElementById("quizCard").style.display="block";
+ document.getElementById("resultCard").style.display="none";
+
+ showPage("quiz",document.querySelectorAll("nav button")[2]);
+
+ loadQuestion();
+}
+
+
+// ===================================
+// MENAMPILKAN SOAL
+// ===================================
+
+function loadQuestion(){
+
+ answered=false;
+
+ let item=questions[current];
+
+ document.getElementById("number").textContent=current+1;
+ document.getElementById("question").textContent=item.q;
+
+ document.getElementById("progressBar").style.width=
+ ((current+1)/questions.length*100)+"%";
+
+ document.getElementById("answers").innerHTML="";
+ document.getElementById("feedback").textContent="";
+
+ let exp=document.getElementById("explanation");
+ exp.textContent="";
+ exp.classList.remove("show");
+
+ let next=document.getElementById("nextButton");
+ next.disabled=true;
+ next.textContent="Berikutnya ➜";
+
+ // Membuat huruf A, B, C, D setelah pilihan diacak
+ item.a.forEach((answer,index)=>{
+
+  let btn=document.createElement("button");
+
+  btn.className="answer";
+
+  let letter=String.fromCharCode(65+index);
+
+  btn.textContent=letter+". "+answer.text;
+
+  btn.onclick=()=>checkAnswer(index,btn);
+
+  document.getElementById("answers").appendChild(btn);
+
+ });
+
+}
+
+
+// ===================================
+// MEMERIKSA JAWABAN
+// ===================================
+
+function checkAnswer(index,selectedButton){
+
+ if(answered)return;
+
+ answered=true;
+
+ let item=questions[current];
+
+ let selected=item.a[index];
+
+ let correctIndex=item.a.findIndex(a=>a.correct);
+
+ let buttons=document.querySelectorAll(".answer");
+
+ buttons.forEach(btn=>btn.disabled=true);
+
+ let feedback=document.getElementById("feedback");
+
+ if(selected.correct){
+
+  selectedButton.classList.add("correct");
+
+  score+=10;
+
+  document.getElementById("score").textContent=score;
+
+  feedback.textContent="✅ BENAR! Jawaban kamu tepat.";
+  feedback.style.color="#159447";
+
+ }else{
+
+  selectedButton.classList.add("wrong");
+  buttons[correctIndex].classList.add("correct");
+
+  lives--;
+
+  document.getElementById("lives").textContent=lives;
+
+  feedback.textContent="❌ KURANG TEPAT! Jawaban yang benar adalah "+
+  String.fromCharCode(65+correctIndex)+".";
+  feedback.style.color="#d32f2f";
+
+ }
+
+ // Penjelasan sesuai soal
+ let exp=document.getElementById("explanation");
+
+ exp.innerHTML="<b>📖 PENJELASAN</b><br>"+
+ item.e+
+ "<br><br><b>📚 Materi terkait:</b> "+item.s;
+
+ exp.classList.add("show");
+
+ let next=document.getElementById("nextButton");
+
+ next.disabled=false;
+
+ if(lives<=0||current===questions.length-1){
+  next.textContent="Lihat Hasil 🏆";
+ }else{
+  next.textContent="Berikutnya ➜";
+ }
+
+}
+
+
+// ===================================
+// TOMBOL BERIKUTNYA
+// ===================================
+
+document.getElementById("nextButton").onclick=()=>{
+
+ if(!answered)return;
+
+ if(lives<=0||current===questions.length-1){
+  showResult();
+ }else{
+  current++;
+  loadQuestion();
+ }
+
+};
+
+
+// ===================================
+// HASIL KUIS
+// ===================================
+
+function showResult(){
+
+ document.getElementById("quizCard").style.display="none";
+ document.getElementById("resultCard").style.display="block";
+
+ document.getElementById("finalScore").textContent=score;
+
+ let message=document.getElementById("resultMessage");
+
+ if(score>=90){
+  message.textContent="🌟 Luar biasa! Kamu sangat memahami materi anti narkoba.";
+ }else if(score>=70){
+  message.textContent="👍 Bagus! Pengetahuanmu sudah cukup baik.";
+ }else if(score>=50){
+  message.textContent="💪 Lumayan! Terus tingkatkan pengetahuanmu.";
+ }else{
+  message.textContent="📚 Ayo pelajari kembali materi sebelum mencoba lagi.";
+ }
+
+ window.scrollTo(0,0);
+
+}
+
+</script>
+
+</body>
+</html>
